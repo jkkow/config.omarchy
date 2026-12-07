@@ -11,18 +11,33 @@ command = "panache"
 args = ["lsp"]
 
 [[language]]
+name = "toml"
+language-servers = ["taplo"]
+
+[[language]]
 name = "python"
 indent = { tab-width = 4, unit = "    " }
 auto-format = false
 language-servers = [
-  { name = "basedpyright", except-features = ["format"] },
-  { name = "ruff", only-features = ["format"] },
+  { name = "basedpyright", except-features = [
+    "format",
+  ] },
+  { name = "ruff", only-features = [
+    "format",
+  ] },
 ]
 
 [[language]]
 name = "markdown"
-roots = [".panache.toml", "panache.toml", "_quarto.yml", ".quarto", ".git", ".marksman.toml"]
-language-servers = [{ name = "panache", except-features = ["format"] }]
+roots = [
+  ".panache.toml",
+  "panache.toml",
+  "_quarto.yml",
+  ".quarto",
+  ".git",
+  ".marksman.toml",
+]
+language-servers = ["panache"]
 
 [[language]]
 name = "quarto"
