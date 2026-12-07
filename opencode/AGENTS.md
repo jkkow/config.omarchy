@@ -1,0 +1,1 @@
+/home/jkko/.agents/AGENTS.md
