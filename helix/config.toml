@@ -1,8 +1,13 @@
-theme = "catppuccin_mocha_transparent"
+theme = "omarchy"
 
 [editor]
 line-number = "relative"
 scrolloff = 15
+
+[editor.cursor-shape]
+normal = "block"
+insert = "bar"
+select = "block"
 
 [editor.soft-wrap]
 enable = true
