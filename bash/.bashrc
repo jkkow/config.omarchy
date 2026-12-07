@@ -33,8 +33,7 @@ alias egrep='egrep --color=auto'
 
 if command -v eza &>/dev/null; then
   unalias ls lt 2>/dev/null || true
-  function ls { eza --icons --sort=Name "$@"; }
-  function ll { eza --icons --header --sort=Name -l "$@"; }
+  function ls { eza --icons --header --sort=Name -l "$@"; }
   function la { eza --icons --header --sort=Name -la "$@"; }
   function lt { eza --tree --icons --sort=type "$@"; }
 fi
