@@ -1,0 +1,4 @@
+# Herdr runtime artifacts
+*
+!.gitignore
+!config.toml
