@@ -41,8 +41,11 @@ fi
 if command -v fzf &>/dev/null; then
   export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git 2> /dev/null || find . -type f'
   export FZF_DEFAULT_OPTS='--height 50% --layout=default --border --color=dark'
+  export FZF_CTRL_T_OPTS='--height=70% --layout=reverse --border=rounded --info=inline --border-label=" Files " --prompt="Files > " --header="Type to filter | Tab: select | Enter: insert | Esc: cancel"'
+  export FZF_CTRL_R_OPTS='--height=70% --layout=reverse --border=rounded --info=inline --border-label=" History " --prompt="History > " --header="Type to search | Enter: insert | Esc: cancel"'
 fi
 
 if [[ -f "$HOME/.cargo/env" ]]; then
   source "$HOME/.cargo/env"
 fi
+
