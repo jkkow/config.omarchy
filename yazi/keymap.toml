@@ -1,0 +1,4 @@
+[mgr]
+prepend_keymap = [
+  { on = "O", run = '''shell --orphan -- gdbus call --session --dest org.freedesktop.FileManager1 --object-path /org/freedesktop/FileManager1 --method org.freedesktop.FileManager1.ShowItems "['%S1']" ""''', desc = "Reveal in Files" },
+]
