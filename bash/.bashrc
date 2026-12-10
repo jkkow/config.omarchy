@@ -11,6 +11,20 @@ source "$OMARCHY_PATH/default/bash/rc"
 
 alias hx='helix'
 
+# Change to Yazi's last directory when it exits.
+yazi() {
+  local tmp cwd status
+  tmp="$(mktemp -t yazi-cwd.XXXXXX)" || return
+  command yazi "$@" --cwd-file="$tmp"
+  status=$?
+  cwd="$(<"$tmp")"
+  if [[ -n "$cwd" && "$cwd" != "$PWD" ]]; then
+    cd -- "$cwd" || status=$?
+  fi
+  rm -f -- "$tmp"
+  return "$status"
+}
+
 if command -v helix &>/dev/null; then
   export EDITOR="helix"
   export VISUAL="helix"
