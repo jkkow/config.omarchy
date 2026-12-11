@@ -1,0 +1,69 @@
+-- Keep only your personal keybinding overrides here. Add new bindings with
+-- o.bind or replace defaults with o.rebind.
+
+-- See current bindings and descriptions:
+--   omarchy menu keybindings --print
+
+-- To disable every Omarchy default binding, set this in
+-- ~/.config/hypr/hyprland.lua before require("default.hypr.omarchy"), then add
+-- only the bindings you want below:
+--   omarchy_default_bindings = false
+
+-- To disable all preinstalled app/webapp bindings, set:
+--   omarchy_preinstalled_bindings = false
+
+-- Add a new binding.
+-- o.bind("SUPER + SHIFT + R", "SSH", "alacritty -e ssh your-server")
+o.bind("SUPER + D", "Former workspace", hl.dsp.focus({ workspace = "previous_per_monitor" }))
+o.bind("CTRL + SHIFT + ALT + backslash", "Type timestamp", "sleep 0.2; wtype \"$(date +%y%m%d_%H%M%S)\"")
+o.bind("CTRL + SHIFT + ALT + apostrophe", "Type date", "sleep 0.2; wtype \"$(date +%F)\"")
+
+-- Navigate between windows with Vim-style keys in addition to Super + arrows.
+o.bind("ALT + H", "Focus on left window", hl.dsp.focus({ direction = "l" }))
+o.bind("ALT + J", "Focus on below window", hl.dsp.focus({ direction = "d" }))
+o.bind("ALT + K", "Focus on above window", hl.dsp.focus({ direction = "u" }))
+o.bind("ALT + L", "Focus on right window", hl.dsp.focus({ direction = "r" }))
+
+-- Match Omarchy's per-monitor workspace shortcuts with Alt.
+o.bind("ALT + D", "Former workspace", hl.dsp.focus({ workspace = "previous_per_monitor" }))
+o.bind("ALT + S", "Toggle scratchpad", hl.dsp.workspace.toggle_special("scratchpad"))
+for workspace = 1, 10 do
+  local key = "code:" .. tostring(workspace + 9)
+  o.bind("ALT + " .. key, "Switch to workspace " .. workspace, o.workspaces.focus(workspace))
+  o.bind("ALT + SHIFT + " .. key, "Move window to workspace " .. workspace, o.workspaces.move_window(workspace))
+end
+
+o.bind("ALT + SHIFT + LEFT", "Swap window to the left", hl.dsp.window.swap({ direction = "l" }))
+o.bind("ALT + SHIFT + RIGHT", "Swap window to the right", hl.dsp.window.swap({ direction = "r" }))
+o.bind("ALT + SHIFT + UP", "Swap window up", hl.dsp.window.swap({ direction = "u" }))
+o.bind("ALT + SHIFT + DOWN", "Swap window down", hl.dsp.window.swap({ direction = "d" }))
+
+-- Float at a comfortable size and center; press again to return to tiling.
+o.rebind("SUPER + T", "Toggle window floating/tiling", function()
+  local window = hl.get_active_window()
+  if not window then return end
+
+  if window.floating then
+    hl.dispatch(hl.dsp.window.float({ action = "off", window = window }))
+  else
+    hl.dispatch(hl.dsp.window.float({ action = "on", window = window }))
+    hl.dispatch(hl.dsp.window.resize({
+      x = 1000,
+      y = 760,
+      relative = false,
+      window = window,
+    }))
+    hl.dispatch(hl.dsp.window.center({ window = window }))
+  end
+end)
+
+-- Change an existing binding. o.rebind takes the same arguments as o.bind.
+-- This example replaces the default file manager with Flea.
+-- o.rebind("SUPER + SHIFT + F", "File manager", { launch = "flea" })
+
+-- Disable a default binding without replacing it.
+-- hl.unbind("SUPER + SHIFT + B")
+
+-- Logitech MX Keys examples:
+-- o.bind("SUPER + H", nil, "voxtype record toggle")
+-- o.bind("SUPER + PERIOD", nil, { panel = "omarchy.emojis" })
