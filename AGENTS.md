@@ -1,0 +1,8 @@
+# Repository guidance
+
+- This repository tracks personal Omarchy application configuration, not a single application. See the relevant directory's README for installation and app-specific checks. There is no repository-wide build or test runner.
+- These files are intended to be symlinked into the live home configuration. Check the actual link before editing or activating changes; preserve existing configurations in uniquely named backups and obtain approval before replacing them. `bash/.bashrc`, `herdr/config.toml`, and `starship/starship.toml` are linked individually; the other application directories are intended as directory links.
+- `hypr/hyprland.lua` loads Omarchy's bootstrap and defaults before local overrides; do not edit packaged defaults. In a running Hyprland session, validate Lua changes with `hyprctl reload` followed by `hyprctl configerrors`. These commands do not validate `hyprsunset.conf` or `xdph.conf`. Omarchy's monitor panel also stores settings separately under `~/.local/state/omarchy/monitors/settings`.
+- For Bash changes, run `bash -n bash/.bashrc` and test interactive behavior in a new shell. For Helix, `hx --health` checks language support; configured language servers are separate dependencies.
+- `opencode/opencode.json` loads personal instructions from an absolute home-directory path. `opencode/AGENTS.md` is an absolute symlink to `/home/jkko/.agents/AGENTS.md` and may be dangling on another machine; `opencode/skills/AGENTS.md` contains additional skill-specific guidance.
+- `opencode/plugins/herdr-agent-state.js` is managed by Herdr and can be overwritten by integration updates; put custom hooks in a separate plugin. Keep Herdr runtime data and the ignored `opencode/service.json` out of Git.
