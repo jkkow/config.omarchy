@@ -61,8 +61,40 @@ o.bind("ALT + SHIFT + RIGHT", "Swap window to the right", hl.dsp.window.swap({ d
 o.bind("ALT + SHIFT + UP", "Swap window up", hl.dsp.window.swap({ direction = "u" }))
 o.bind("ALT + SHIFT + DOWN", "Swap window down", hl.dsp.window.swap({ direction = "d" }))
 
+-- Move only floating windows by this many logical pixels per step.
+local floating_move_step = 50
+for _, move in ipairs({
+  { "H", -floating_move_step, 0, "left" },
+  { "J", 0, floating_move_step, "down" },
+  { "K", 0, -floating_move_step, "up" },
+  { "L", floating_move_step, 0, "right" },
+}) do
+  o.bind("ALT + SHIFT + " .. move[1], "Move floating window " .. move[4], function()
+    local window = hl.get_active_window()
+    if window and window.floating then
+      hl.dispatch(hl.dsp.window.move({ x = move[2], y = move[3], relative = true, window = window }))
+    end
+  end, { repeating = true })
+end
+
+-- Resize only floating windows by 50 logical pixels per step.
+local floating_resize_step = 50
+for _, resize in ipairs({
+  { "Y", -floating_resize_step, 0, "Decrease floating window width" },
+  { "O", floating_resize_step, 0, "Increase floating window width" },
+  { "U", 0, -floating_resize_step, "Decrease floating window height" },
+  { "I", 0, floating_resize_step, "Increase floating window height" },
+}) do
+  o.bind("ALT + SHIFT + " .. resize[1], resize[4], function()
+    local window = hl.get_active_window()
+    if window and window.floating then
+      hl.dispatch(hl.dsp.window.resize({ x = resize[2], y = resize[3], relative = true, window = window }))
+    end
+  end, { repeating = true })
+end
+
 -- Float at a comfortable size and center; press again to return to tiling.
-o.rebind("SUPER + T", "Toggle window floating/tiling", function()
+local function toggle_floating_window()
   local window = hl.get_active_window()
   if not window then return end
 
@@ -78,7 +110,9 @@ o.rebind("SUPER + T", "Toggle window floating/tiling", function()
     }))
     hl.dispatch(hl.dsp.window.center({ window = window }))
   end
-end)
+end
+o.rebind("SUPER + T", "Toggle window floating/tiling", toggle_floating_window)
+o.bind("ALT + T", "Toggle window floating/tiling", toggle_floating_window)
 
 -- Change an existing binding. o.rebind takes the same arguments as o.bind.
 -- This example replaces the default file manager with Flea.
