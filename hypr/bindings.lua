@@ -15,6 +15,7 @@
 -- Add a new binding.
 -- o.bind("SUPER + SHIFT + R", "SSH", "alacritty -e ssh your-server")
 o.bind("SUPER + D", "Former workspace", hl.dsp.focus({ workspace = "previous_per_monitor" }))
+o.bind("ALT + BACKSPACE", "Close window", hl.dsp.window.close())
 o.bind("CTRL + SHIFT + ALT + backslash", "Type timestamp", "sleep 0.2; wtype \"$(date +%y%m%d_%H%M%S)\"")
 o.bind("CTRL + SHIFT + ALT + apostrophe", "Type date", "sleep 0.2; wtype \"$(date +%F)\"")
 
