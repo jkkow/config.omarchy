@@ -18,6 +18,29 @@ o.bind("SUPER + D", "Former workspace", hl.dsp.focus({ workspace = "previous_per
 o.bind("CTRL + SHIFT + ALT + backslash", "Type timestamp", "sleep 0.2; wtype \"$(date +%y%m%d_%H%M%S)\"")
 o.bind("CTRL + SHIFT + ALT + apostrophe", "Type date", "sleep 0.2; wtype \"$(date +%F)\"")
 
+-- Send unmodified navigation keys, matching the Windows AutoHotkey shortcuts.
+local function navigation_key(key)
+  return function()
+    hl.dispatch(hl.dsp.send_key_state({ mods = "", key = key, state = "down" }))
+    hl.timer(function()
+      hl.dispatch(hl.dsp.send_key_state({ mods = "", key = key, state = "up" }))
+    end, { timeout = 10, type = "oneshot" })
+  end
+end
+
+for _, mapping in ipairs({
+  { "H", "Left", "Cursor left" },
+  { "J", "Down", "Cursor down" },
+  { "K", "Up", "Cursor up" },
+  { "L", "Right", "Cursor right" },
+  { "Y", "Home", "Line start" },
+  { "O", "End", "Line end" },
+  { "code:18", "Delete", "Delete forward" },
+  { "code:19", "BackSpace", "Delete backward" },
+}) do
+  o.bind("CTRL + SHIFT + " .. mapping[1], mapping[3], navigation_key(mapping[2]), { repeating = true })
+end
+
 -- Navigate between windows with Vim-style keys in addition to Super + arrows.
 o.bind("ALT + H", "Focus on left window", hl.dsp.focus({ direction = "l" }))
 o.bind("ALT + J", "Focus on below window", hl.dsp.focus({ direction = "d" }))
