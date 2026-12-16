@@ -1,4 +1,5 @@
 [mgr]
 prepend_keymap = [
-  { on = "O", run = '''shell --orphan -- gdbus call --session --dest org.freedesktop.FileManager1 --object-path /org/freedesktop/FileManager1 --method org.freedesktop.FileManager1.ShowItems "['%S1']" ""''', desc = "Reveal in Files" },
+  { on = "F", run = 'shell --orphan -- folio %s1', desc = "Open in Files" },
+  { on = ["e", "n"], run = 'shell --orphan -- nomacs %h', desc = "Edit image with nomacs" },
 ]

@@ -1,5 +1,5 @@
 [mgr]
-ratio = [2, 3, 5]
+ratio = [2, 4, 5]
 sort_by = "natural"
 linemode = "size"
 show_hidden = false

@@ -63,7 +63,7 @@ o.bind("ALT + SHIFT + UP", "Swap window up", hl.dsp.window.swap({ direction = "u
 o.bind("ALT + SHIFT + DOWN", "Swap window down", hl.dsp.window.swap({ direction = "d" }))
 
 -- Move only floating windows by this many logical pixels per step.
-local floating_move_step = 50
+local floating_move_step = 25
 for _, move in ipairs({
   { "H", -floating_move_step, 0, "left" },
   { "J", 0, floating_move_step, "down" },
@@ -78,8 +78,8 @@ for _, move in ipairs({
   end, { repeating = true })
 end
 
--- Resize only floating windows by 50 logical pixels per step.
-local floating_resize_step = 50
+-- Resize only floating windows by 25 logical pixels per step.
+local floating_resize_step = 25
 for _, resize in ipairs({
   { "Y", -floating_resize_step, 0, "Decrease floating window width" },
   { "O", floating_resize_step, 0, "Increase floating window width" },
