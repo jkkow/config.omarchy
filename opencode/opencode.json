@@ -11,5 +11,15 @@
   ],
   "experimental": {
     "todo": true
+  },
+  "mcp": {
+    "solidcraft": {
+      "command": [
+        "/home/jkko/.local/bin/solidcraft-cli",
+        "mcp"
+      ],
+      "enabled": true,
+      "type": "local"
+    }
   }
 }
