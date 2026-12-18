@@ -16,6 +16,7 @@
 -- o.bind("SUPER + SHIFT + R", "SSH", "alacritty -e ssh your-server")
 o.bind("SUPER + D", "Former workspace", hl.dsp.focus({ workspace = "previous_per_monitor" }))
 o.bind("ALT + BACKSPACE", "Close window", hl.dsp.window.close())
+o.rebind("SUPER + SHIFT + S", "Screenshot", "omarchy-capture-screenshot")
 o.bind("CTRL + SHIFT + ALT + backslash", "Type timestamp", "sleep 0.2; wtype \"$(date +%y%m%d_%H%M%S)\"")
 o.bind("CTRL + SHIFT + ALT + apostrophe", "Type date", "sleep 0.2; wtype \"$(date +%F)\"")
 
@@ -62,33 +63,35 @@ o.bind("ALT + SHIFT + RIGHT", "Swap window to the right", hl.dsp.window.swap({ d
 o.bind("ALT + SHIFT + UP", "Swap window up", hl.dsp.window.swap({ direction = "u" }))
 o.bind("ALT + SHIFT + DOWN", "Swap window down", hl.dsp.window.swap({ direction = "d" }))
 
--- Move only floating windows by this many logical pixels per step.
+-- Move floating windows by 25 logical pixels or swap tiled windows.
 local floating_move_step = 25
 for _, move in ipairs({
-  { "H", -floating_move_step, 0, "left" },
-  { "J", 0, floating_move_step, "down" },
-  { "K", 0, -floating_move_step, "up" },
-  { "L", floating_move_step, 0, "right" },
+  { "H", -floating_move_step, 0, "left", "l" },
+  { "J", 0, floating_move_step, "down", "d" },
+  { "K", 0, -floating_move_step, "up", "u" },
+  { "L", floating_move_step, 0, "right", "r" },
 }) do
-  o.bind("ALT + SHIFT + " .. move[1], "Move floating window " .. move[4], function()
+  o.bind("ALT + SHIFT + " .. move[1], "Move or swap window " .. move[4], function()
     local window = hl.get_active_window()
     if window and window.floating then
       hl.dispatch(hl.dsp.window.move({ x = move[2], y = move[3], relative = true, window = window }))
+    elseif window then
+      hl.dispatch(hl.dsp.window.swap({ direction = move[5] }))
     end
   end, { repeating = true })
 end
 
--- Resize only floating windows by 25 logical pixels per step.
-local floating_resize_step = 25
+-- Resize floating or tiled windows by 25 logical pixels per step.
+local resize_step = 25
 for _, resize in ipairs({
-  { "Y", -floating_resize_step, 0, "Decrease floating window width" },
-  { "O", floating_resize_step, 0, "Increase floating window width" },
-  { "U", 0, -floating_resize_step, "Decrease floating window height" },
-  { "I", 0, floating_resize_step, "Increase floating window height" },
+  { "Y", -resize_step, 0, "Decrease window width" },
+  { "O", resize_step, 0, "Increase window width" },
+  { "U", 0, -resize_step, "Decrease window height" },
+  { "I", 0, resize_step, "Increase window height" },
 }) do
   o.bind("ALT + SHIFT + " .. resize[1], resize[4], function()
     local window = hl.get_active_window()
-    if window and window.floating then
+    if window then
       hl.dispatch(hl.dsp.window.resize({ x = resize[2], y = resize[3], relative = true, window = window }))
     end
   end, { repeating = true })
