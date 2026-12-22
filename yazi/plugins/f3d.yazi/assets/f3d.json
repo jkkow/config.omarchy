@@ -1,0 +1,14 @@
+[
+  {
+    "options": {
+      "anti-aliasing": "fxaa",
+      "armature": false,
+      "axis": false,
+      "blending": "ddp",
+      "grid": false,
+      "hdri-ambient": true,
+      "no-background": true,
+      "tone-mapping": true
+    }
+  }
+]
