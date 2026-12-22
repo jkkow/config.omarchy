@@ -17,9 +17,11 @@ image_quality = 75
 
 [opener]
 edit = [{ run = "helix %s", block = true, desc = "Helix", for = "unix" }]
+solidcraft = [{ run = 'gtk-launch io.tangencylabs.solidcraft "$@"', orphan = true, desc = "SolidCraft", for = "unix" }]
 
 [open]
 prepend_rules = [
+  { url = "*.sc", use = "solidcraft" },
   { url = "*.pdf", use = "open" },
   { mime = "application/pdf", use = "open" },
   { mime = "text/*", use = "edit" },
