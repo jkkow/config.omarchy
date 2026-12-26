@@ -10,7 +10,7 @@ source "$OMARCHY_PATH/default/bash/rc"
 [[ ":$PATH:" == *":$HOME/.opencode/bin:"* ]] || export PATH="$PATH:$HOME/.opencode/bin"
 
 alias hx='helix'
-alias ya='yazi'
+alias y='yazi'
 
 # Change to Yazi's last directory when it exits.
 yazi() {
